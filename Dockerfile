@@ -29,7 +29,7 @@ RUN echo 'gem: --no-document' >> /usr/local/etc/gemrc
 WORKDIR /app
 COPY Gemfile Gemfile.lock ./
 
-RUN bundle config set --local without development:test
+RUN bundle config set --local without development test tracing
 RUN bundle config set --local deployment true
 RUN bundle install --retry=3 --jobs=4
 

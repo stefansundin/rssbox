@@ -17,9 +17,13 @@ gem "nokogiri"
 gem "prometheus-client", require: "prometheus/middleware/exporter"
 gem "opengraph_parser"
 
-# https://github.com/tmm1/rbtrace/issues/73
-install_if -> { RUBY_PLATFORM.start_with?("arm", "aarch", "x86") } do
-  gem "rbtrace"
+# Exclude by running:
+# bundle config set without tracing
+group :tracing do
+  # https://github.com/tmm1/rbtrace/issues/73
+  install_if -> { RUBY_PLATFORM.start_with?("arm", "aarch", "x86") } do
+    gem "rbtrace"
+  end
 end
 
 gem "airbrake", require: false
