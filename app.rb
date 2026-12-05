@@ -1218,9 +1218,10 @@ get "/imgur" do
   if image_id
     path, _ = App::Cache.cache("imgur.image", image_id, 60*60, 60) do
       response = App::Imgur.get("/gallery/album/#{image_id}")
-      response = App::Imgur.get("/gallery/image/#{image_id}") if !response.success?
-      response = App::Imgur.get("/image/#{image_id}") if !response.success?
+      response = App::Imgur.get("/gallery/image/#{image_id}") if !response.success? && response.code != 429
+      response = App::Imgur.get("/image/#{image_id}") if !response.success? && response.code != 429
       next "Error: Can't identify #{image_id} as an image or gallery." if response.code == 404
+      next "ratelimited" if response.code == 429
       raise(App::ImgurError, response) if !response.success?
       data = response.json["data"]
       next "Error: This image was uploaded anonymously." if data["account_id"].nil?
@@ -1230,6 +1231,7 @@ get "/imgur" do
     path, _ = App::Cache.cache("imgur.album", album_id, 60*60, 60) do
       response = App::Imgur.get("/album/#{album_id}")
       next "Error: Can't identify #{album_id} as an album." if response.code == 404
+      next "ratelimited" if response.code == 429
       raise(App::ImgurError, response) if !response.success?
       data = response.json["data"]
       "#{data["account_id"]}/#{data["account_url"]}"
@@ -1238,6 +1240,7 @@ get "/imgur" do
     path, _ = App::Cache.cache("imgur.account", username.downcase, 60*60, 60) do
       response = App::Imgur.get("/account/#{username}")
       next "Error: Can't find a user with that name. If you want a feed for a subreddit, enter \"r/#{username}\"." if response.code == 404
+      next "ratelimited" if response.code == 429
       raise(App::ImgurError, response) if !response.success?
       data = response.json["data"]
       "#{data["id"]}/#{data["url"]}"
@@ -1245,6 +1248,7 @@ get "/imgur" do
   end
   return [422, "Something went wrong. Try again later."] if path.nil?
   return [422, path] if path.start_with?("Error:")
+  return [429, "Ratelimited. Try again later."] if data == "ratelimited"
 
   redirect Addressable::URI.new(path: "/imgur/#{path}").normalize.to_s, 301
 end
