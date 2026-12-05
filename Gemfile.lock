@@ -1,12 +1,13 @@
 GEM
   remote: https://rubygems.org/
   specs:
-    addressable (2.9.2)
+    addressable (2.10.0)
       public_suffix (>= 2.0.2, < 8.0)
     airbrake (13.0.5)
       airbrake-ruby (~> 6.0)
-    airbrake-ruby (6.2.2)
-      rbtree3 (~> 0.6)
+    airbrake-ruby (6.3.0)
+      base64
+      logger
     base64 (0.3.0)
     better_errors (2.10.1)
       erubi (>= 1.0.0)
@@ -92,8 +93,8 @@ GEM
       coderay (~> 1.1)
       method_source (~> 1.0)
       reline (>= 0.6.0)
-    public_suffix (7.0.5)
-    puma (8.1.2)
+    public_suffix (7.1.0)
+    puma (8.1.4)
       nio4r (~> 2.0)
     racc (1.8.1)
     rack (3.2.9)
@@ -114,15 +115,14 @@ GEM
       ffi (>= 1.0.6)
       msgpack (>= 0.4.3)
       optimist (>= 3.0.0)
-    rbtree3 (0.7.1)
     rdoc (8.1.0)
       erb
       prism (>= 1.6.0)
       rbs (>= 4.0.0)
       tsort
-    redis (6.0.0)
-      redis-client (= 0.30.1)
-    redis-client (0.30.1)
+    redis (6.1.1)
+      redis-client (= 0.31.0)
+    redis-client (0.31.0)
       connection_pool
     reline (0.7.0)
       io-console (~> 0.5)
@@ -144,7 +144,7 @@ GEM
       sinatra (= 4.2.2)
       tilt (~> 2.0)
     strscan (3.1.8)
-    tilt (2.9.0)
+    tilt (2.10.0)
     tsort (0.2.0)
     tzinfo (2.0.6)
       concurrent-ruby (~> 1.0)
@@ -196,4 +196,4 @@ RUBY VERSION
   ruby 4.0.10
 
 BUNDLED WITH
-  4.1.0
+  4.1.1
