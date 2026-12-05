@@ -3,7 +3,7 @@ try {
   if ('localStorage' in window && localStorage) {
     localStorageUsable = true;
   }
-} catch {}
+} catch { }
 
 function sign(n) {
   if (n < 0) {
@@ -14,7 +14,7 @@ function sign(n) {
   return '';
 }
 
-function formatFilesize(bytes, digits=1) {
+function formatFilesize(bytes, digits = 1) {
   const units = ['B', 'kiB', 'MiB', 'GiB', 'TiB', 'PiB', 'EiB', 'ZiB', 'YiB'];
   let i = 0;
   while (bytes > 1024 && i < units.length) {
@@ -26,7 +26,7 @@ function formatFilesize(bytes, digits=1) {
   return `${size} ${units[i]}`;
 }
 
-function toObject(arr, f=decodeURIComponent) {
+function toObject(arr, f = decodeURIComponent) {
   const obj = {};
   for (const [name, value] of arr) {
     obj[name] = f(value);
@@ -37,7 +37,7 @@ function toObject(arr, f=decodeURIComponent) {
 function basename(url) {
   url = url.substring(0, url.indexOf('?')) || url;
   url = url.substring(0, url.indexOf('#')) || url;
-  return url.substring(url.lastIndexOf('/')+1);
+  return url.substring(url.lastIndexOf('/') + 1);
 }
 
 // fly sometimes return "502 Bad Gateway" errors and it works on the second try, so retry at most once
@@ -49,12 +49,12 @@ async function fetchWithRetry(resource, options) {
   return response;
 }
 
-document.addEventListener('DOMContentLoaded', async function() {
+document.addEventListener('DOMContentLoaded', async function () {
   {
     const links = document.querySelectorAll('.expander');
     for (const a of links) {
       a.style.display = 'inline-block';
-      a.addEventListener('click', function() {
+      a.addEventListener('click', function () {
         const id = this.getAttribute('expand');
         document.getElementById(id).style.display = 'block';
         this.style.display = 'none';
@@ -80,7 +80,7 @@ document.addEventListener('DOMContentLoaded', async function() {
   {
     const forms = document.querySelectorAll('form[action="https://www.paypal.com/cgi-bin/webscr"]');
     for (const form of forms) {
-      form.addEventListener('submit', function(e) {
+      form.addEventListener('submit', function (e) {
         if (parseInt(this.amount.value) < 1) {
           e.preventDefault();
           alert("The minimum donation amount is one dollar. Anything less than one dollar and you're just giving PayPal everything because of their fees.");
@@ -94,7 +94,7 @@ document.addEventListener('DOMContentLoaded', async function() {
   const feedUrlInput = document.querySelector('#feed-url');
 
   let dirty = 0;
-  window.addEventListener('beforeunload', function(event) {
+  window.addEventListener('beforeunload', function (event) {
     if (dirty > 0) {
       event.preventDefault();
       event.returnValue = 'There are still files downloading!';
@@ -102,7 +102,7 @@ document.addEventListener('DOMContentLoaded', async function() {
     }
   });
 
-  document.addEventListener('show.bs.dropdown', function(event) {
+  document.addEventListener('show.bs.dropdown', function (event) {
     const form = event.target.parentElement;
     const q = form.elements.namedItem('q').value;
     for (const button of form.querySelectorAll('[data-download]')) {
@@ -178,7 +178,7 @@ document.addEventListener('DOMContentLoaded', async function() {
         // local feed
         let pathname = window.location.pathname;
         if (pathname.endsWith('/')) {
-          pathname = pathname.substring(0, pathname.length-1);
+          pathname = pathname.substring(0, pathname.length - 1);
         }
         url = `${window.location.origin}${pathname}${data}`;
         // initiate a request just to get a head start on resolving urls
@@ -230,22 +230,22 @@ document.addEventListener('DOMContentLoaded', async function() {
   });
 
   const copyButton = document.querySelector('#copy-button');
-  copyButton.addEventListener('click', function() {
+  copyButton.addEventListener('click', function () {
     feedUrlInput.select();
     navigator.clipboard.writeText(feedUrlInput.value);
     this.textContent = 'Copied';
   });
-  feedUrlInput.addEventListener('input', function() {
+  feedUrlInput.addEventListener('input', function () {
     copyButton.textContent = 'Copy';
   });
 
   for (const form of document.querySelectorAll('#feed-modal form')) {
-    form.addEventListener('submit', function(event) {
+    form.addEventListener('submit', function (event) {
       event.preventDefault();
       return false;
     });
 
-    form.addEventListener('input', function(event) {
+    form.addEventListener('input', function (event) {
       const uri = new URL(this.action);
       const data = new FormData(this);
       for (const [name, value] of data.entries()) {
@@ -271,7 +271,7 @@ document.addEventListener('DOMContentLoaded', async function() {
     const tzInput = document.createElement('input');
     tzInput.name = 'tz';
     tzInput.type = 'hidden';
-    tzInput.value = `${sign(tzOffset)}${Math.abs(tzOffset/60).toString().padStart(2,'0')}:${Math.abs(tzOffset%60).toString().padStart(2,'0')}`;
+    tzInput.value = `${sign(tzOffset)}${Math.abs(tzOffset / 60).toString().padStart(2, '0')}:${Math.abs(tzOffset % 60).toString().padStart(2, '0')}`;
     const form = document.querySelector('form[action="youtube"]');
     if (form) {
       const button = form.querySelector('input[type="submit"]');
